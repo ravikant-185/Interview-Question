@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Frontend Interview Guide — Complete (HTML, CSS, JS, React, Web)</title>
+  <meta name="keywords"
+    content="frontend interview, HTML CSS JS React, web concepts, fresher interview guide, frontend cheatsheet" />
+  <meta name="author" content="Ravikant Pandey" />
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <header>
+    <div>
+      <h1>Frontend Interview Guide — Complete</h1>
+      <div class="subtitle">HTML • CSS • JavaScript • React • Web concepts — definitions + working examples</div>
+    </div>
+    <div class="header-actions">
+      <a href="#top" style="color:var(--muted);text-decoration:none">Jump to top</a>
+    </div>
+  </header>
+
+  <main role="main">
+    <div class="grid">
+      <nav aria-label="contents">
+        <h3>Contents</h3>
+        <a href="#html">HTML — fundamentals</a>
+        <a href="#css">CSS — fundamentals</a>
+        <a href="#js">JavaScript — fundamentals</a>
+        <a href="#react">React — fundamentals</a>
+        <a href="#web">General Web</a>
+        <a href="#cheatsheet">Top 30 Shortlist</a>
+      </nav>
+
+      <div>
+        <!-- HTML SECTION -->
+        <section id="html" class="card">
+          <h2>HTML — Fundamentals</h2>
+
+          <div>
+            <div class="q">What is HTML?</div>
+            <div class="def">Definition: <strong>HTML</strong> (HyperText Markup Language) is the standard markup
+              language used to structure content on the web. It describes what content is (headings, paragraphs, images,
+              links), not how it looks.</div>
+            <div class="example-title">Example (minimal HTML document)</div>
+            <div class="code-row"><button class="copy-btn" data-copy-target="#ex-html-1">Copy</button>
+              <pre id="ex-html-1"><code>&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+&lt;meta charset="utf-8" /&gt;
+&lt;title&gt;My Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;Hello, world!&lt;/h1&gt;
+&lt;p&gt;This is a simple HTML page.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            </div>
+          </div>
+
+          <!-- ✅ NEW: Semantic tags -->
+          <div style="margin-top:12px">
+            <div class="q">What are semantic tags in HTML?</div>
+            <div class="def">Semantic tags clearly describe their meaning in a human- and machine-readable way.
+              Examples: &lt;header&gt;, &lt;footer&gt;, &lt;article&gt;, &lt;section&gt;.
+              They improve SEO and accessibility.</div>
+            <div class="example-title">Example</div>
+            <pre><code>&lt;article&gt;
+&lt;h2&gt;News Title&lt;/h2&gt;
+&lt;p&gt;Article content goes here...&lt;/p&gt;
+&lt;/article&gt;</code></pre>
+          </div>
+
+          <!-- ✅ NEW: Attributes -->
+          <div style="margin-top:12px">
+            <div class="q">What are attributes in HTML?</div>
+            <div class="def">Attributes provide extra information about an element.
+              They are written inside the start tag in name="value" pairs (e.g. href, src, alt).</div>
+            <div class="example-title">Example</div>
+            <pre><code>&lt;a href="https://example.com" target="_blank"&gt;Visit Example&lt;/a&gt;
+&lt;img src="photo.jpg" alt="Profile photo"&gt;</code></pre>
+          </div>
+
+          <div>
+            <div class="q">Difference between HTML and HTML5?</div>
+            <div class="def">HTML is the language; <strong>HTML5</strong> is the modern specification/version of HTML
+              that added new semantic elements (&lt;header&gt;, &lt;footer&gt;), multimedia support (&lt;audio&gt;,
+              &lt;video&gt;), canvas, localStorage, and improved APIs for web apps.</div>
+            <div class="example-title">Example (HTML5 semantic)</div>
+            <div class="code-row"><button class="copy-btn" data-copy-target="#ex-html5-1">Copy</button>
+              <pre id="ex-html5-1"><code>&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;body&gt;
+&lt;header&gt;&lt;h1&gt;Site Title&lt;/h1&gt;&lt;/header&gt;
+&lt;main&gt;&lt;article&gt;Post content&lt;/article&gt;&lt;/main&gt;
+&lt;footer&gt;© 2025&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            </div>
+          </div>
+
+          <div style="margin-top:12px">
+            <div class="q">What is <code>&lt;!DOCTYPE&gt;</code>?</div>
+            <div class="def">Definition: <code>&lt;!DOCTYPE html&gt;</code> tells the browser which HTML standard to use
+              — in modern pages it triggers standards mode for HTML5. Always include it at the top of your HTML file.
+            </div>
+          </div>
+
+          <div style="margin-top:12px">
+            <div class="q">Block vs Inline elements</div>
+            <div class="def">Block elements (e.g., &lt;div&gt;, &lt;p&gt;) take full available width and start on a new
+              line. Inline elements (e.g., &lt;span&gt;, &lt;a&gt;) flow within the line and do not start a new line.
+            </div>
+            <div class="example-title">Example</div>
+            <div class="code-row"><button class="copy-btn" data-copy-target="#ex-block-inline">Copy</button>
+              <pre id="ex-block-inline"><code>&lt;div&gt;I am a block (full width)&lt;/div
+&gt; &lt;span&gt;Inline 1&lt;/span&gt;&lt;span&gt;Inline 2&lt;/span&gt;</code></pre>
+            </div>
+          </div>
+
+          <div style="margin-top:12px">
+            <div class="q">Difference between &lt;div&gt; and &lt;span&gt; (and &lt;section&gt;)</div>
+            <div class="def">&lt;div&gt; — generic block-level container. &lt;span&gt; — generic inline container.
+              &lt;section&gt; — semantic block that groups related content, often with a heading; use when the content
+              forms a distinct section of a page.</div>
+          </div>
+
+          <div style="margin-top:12px">
+            <div class="q">What are classes and IDs?</div>
+            <div class="def">Classes (class="...") can be reused multiple times; IDs (id="...") must be unique on a
+              page. Both are used for styling and JS selection, but prefer classes for CSS and IDs for unique hooks or
+              anchoring.</div>
+            <div class="example-title">Example</div>
+            <div class="code-row"><button class="copy-btn" data-copy-target="#ex-class-id">Copy</button>
+              <pre id="ex-class-id"><code>&lt;div id="siteHeader" class="header large"&gt;Site&lt;/div&gt;</code></pre>
+            </div>
+          </div>
+
+          <div style="margin-top:12px">
+            <div class="q">What are meta tags?</div>
+            <div class="def">Meta tags provide metadata (not visible content) used by browsers and search engines.
+              Common ones: charset, viewport, description, robots.</div>
+            <div class="example-title">Example</div>
+            <pre><code>&lt;meta charset="utf-8"&gt;
+&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;
+&lt;meta name="description" content="Short page description"&gt;</code></pre>
+          </div>
+
+          <div style="margin-top:12px">
+            <div class="q">localStorage vs sessionStorage vs cookies</div>
+            <div class="def">localStorage: persists across browser sessions (no expiry by default). sessionStorage:
+              persists only for the browser tab session. cookies: sent to server on requests, have expiry and size
+              limits; used for authentication tokens (but consider security).</div>
+            <div class="example-title">Example (localStorage)</div>
+            <pre><code>// Save
+localStorage.setItem('name', 'Ravi');
+// Read
+localStorage.getItem('name');</code></pre>
+          </div>
+
+          <div style="margin-top:12px">
+            <div class="q">HTML5 form input types (common)</div>
+            <div class="def">Examples: text, email, password, number, date, time, url, tel, range, color, checkbox,
+              radio, file, search.</div>
+            <div class="example-title">Example</div>
+            <pre><code>&lt;input type="email" placeholder="you@domain.com" required&gt;
+&lt;input type="date" name="dob"&gt;</code></pre>
+          </div>
+
+        </section>
+
+        <!-- CSS SECTION -->
+        <section id="css" class="card">
+          <h2>CSS — Fundamentals</h2>
+
+          <div>
+            <div class="q">What is CSS?</div>
+            <div class="def">CSS (Cascading Style Sheets) controls how HTML content looks — colors, layout, spacing,
+              typography, and responsive behavior.</div>
+          </div>
+
+          <!-- ✅ NEW: ID vs Class -->
+          <div style="margin-top:10px">
+            <div class="q">Difference between ID and Class selectors</div>
+            <div class="def">ID selectors (#id) are unique and used once per page.
+              Class selectors (.class) can be reused on multiple elements. ID has higher specificity in CSS.</div>
+            <div class="example-title">Example</div>
+            <pre><code>#mainTitle {color: blue;}
+.button {background: orange;}</code></pre>
+          </div>
+
+          <div style="margin-top:10px">
+            <div class="q">Current version of CSS</div>
+            <div class="def">CSS has evolving modules (CSS3 era). There's no single monolithic "CSS4"; modern features
+              are introduced as modules (Grid, Flexbox, Variables, etc.).</div>
+          </div>
+
+          <!-- ✅ NEW: Responsive design -->
+          <div style="margin-top:10px">
+            <div class="q">Responsive design & media queries</div>
+            <div class="def">Responsive design makes websites adapt to different screen sizes.
+              Media queries apply CSS rules only when conditions match (like screen width).</div>
+            <div class="example-title">Example</div>
+            <pre><code>@media (max-width:600px){
+body { font-size:14px; }
+nav { flex-direction: column; }
+}</code></pre>
+          </div>
+
+        </section>
+
+        <div style="margin-top:10px">
+          <div class="q">Inline, internal, external CSS</div>
+          <div class="def">Inline: style="" on an element (highest specificity). Internal: &lt;style&gt; inside
+            &lt;head&gt;. External: separate .css file linked with &lt;link&gt;. Prefer external for maintainability.
+          </div>
+          <div class="example-title">Example (external)</div>
+          <pre><code>&lt;link rel="stylesheet" href="styles.css"&gt;</code></pre>
+        </div>
+
+        <div style="margin-top:10px">
+          <div class="q">Flexbox vs CSS Grid</div>
+          <div class="def">Flexbox is one-dimensional (row or column) for aligning items. Grid is two-dimensional for
+            complex layouts (rows + columns). Use Flexbox for small components, Grid for page layout.</div>
+          <div class="example-title">Quick Example (Flexbox)</div>
+          <pre><code>.nav{display:flex;gap:12px;align-items:center}
+/* Grid example */
+.container{display:grid;grid-template-columns:1fr 2fr}
+</code></pre>
+        </div>
+
+        <div style="margin-top:10px">
+          <div class="q">Pseudo-classes vs Pseudo-elements</div>
+          <div class="def">Pseudo-classes (e.g., :hover, :focus) style elements in a particular state. Pseudo-elements
+            (e.g., ::before, ::after) target virtual sub-parts of an element.</div>
+          <div class="example-title">Example</div>
+          <pre><code>a:hover{color:orange}
+button::after{content:'\2192'}
+</code></pre>
+        </div>
+
+        <div style="margin-top:10px">
+          <div class="q">CSS specificity</div>
+          <div class="def">Order of precedence: inline styles &gt; IDs &gt; classes/attributes/pseudo-classes &gt;
+            elements/pseudo-elements. Later rules override earlier ones when specificity ties.</div>
+        </div>
+
+        <div style="margin-top:10px">
+          <div class="q">Units: em, rem, %, px</div>
+          <div class="def">px — absolute pixels. em — relative to parent element's font-size. rem — relative to root
+            (&lt;html&gt;) font-size. % — relative to parent container.</div>
+        </div>
+
+        <div style="margin-top:10px">
+          <div class="q">Position: static, relative, absolute, fixed, sticky</div>
+          <div class="def">static: default. relative: offset relative to itself. absolute: removed from flow,
+            positioned relative to nearest positioned ancestor. fixed: positioned relative to viewport. sticky:
+            toggles between relative and fixed based on scroll.</div>
+        </div>
+        </section>
+
+        <!-- JS SECTION -->
+        <section id="js" class="card">
+          <h2>JavaScript — Fundamentals</h2>
+          <div>
+            <div class="q">What is JavaScript?</div>
+            <div class="def">JavaScript is a dynamic programming language that runs in browsers (and servers via
+              Node.js). It makes web pages interactive: DOM manipulation, event handling, network requests, logic.</div>
+          </div>
+
+          <div style="margin-top:10px">
+            <div class="q">var, let, const</div>
+            <div class="def">var — function-scoped and hoisted (older). let — block-scoped and mutable. const —
+              block-scoped and immutable binding (can't reassign variable, but objects' properties can change).</div>
+            <div class="example-title">Example</div>
+            <pre><code>function demo(){
+var x = 1; // function-scoped
+let y = 2; // block-scoped
+const z = 3; // constant binding
+}
+</code></pre>
+          </div>
+
+          <div style="margin-top:10px">
+            <div class="q">Hoisting</div>
+            <div class="def">Hoisting is JS behavior where declarations (var, function) are conceptually moved to the
+              top of their scope. let/const are hoisted but not initialized (temporal dead zone).</div>
+          </div>
+
+          <!-- ✅ NEW: DOM -->
+          <div style="margin-top:10px">
+            <div class="q">What is DOM in JavaScript?</div>
+            <div class="def">DOM (Document Object Model) represents the page as a tree of nodes.
+              It can be modified with JavaScript to update content dynamically.</div>
+            <div class="example-title">Example</div>
+            <pre><code>document.getElementById("title").textContent = "Updated Title";</code></pre>
+          </div>
+
+          <!-- ✅ NEW: Events -->
+          <div style="margin-top:10px">
+            <div class="q">What are events in JavaScript?</div>
+            <div class="def">Events are actions in the browser (click, input, load).
+              JavaScript can listen to them and run functions.</div>
+            <div class="example-title">Example</div>
+            <pre><code>document.querySelector("button").addEventListener("click", ()=>{
+alert("Button clicked!");
+});</code></pre>
+          </div>
+
+          <!-- ✅ NEW: Sync vs Async -->
+          <div style="margin-top:10px">
+            <div class="q">Synchronous vs Asynchronous JavaScript</div>
+            <div class="def">Synchronous code runs line by line, blocking execution.
+              Asynchronous code (setTimeout, fetch, promises) allows execution to continue without waiting.</div>
+            <div class="example-title">Example</div>
+            <pre><code>// Synchronous
+console.log("First");
+console.log("Second");
+
+// Asynchronous
+console.log("Start");
+setTimeout(()=> console.log("Inside timeout"), 1000);
+console.log("End");</code></pre>
+          </div>
+
+          <div style="margin-top:10px">
+            <div class="q">== vs ===</div>
+            <div class="def">== compares values after type coercion. === compares value and type (strict equality).
+              Prefer === in most cases.</div>
+          </div>
+
+          <div style="margin-top:10px">
+            <div class="q">Closures</div>
+            <div class="def">A closure is a function that remembers variables from its lexical scope even after the
+              outer function has finished executing.</div>
+            <div class="example-title">Example</div>
+            <pre><code>function makeCounter(){
+let count = 0;
+return function(){
+count++; return count;
+}
+}
+const c = makeCounter(); c(); // 1
+</code></pre>
+          </div>
+
+          <div style="margin-top:10px">
+            <div class="q">Event loop</div>
+            <div class="def">Single-threaded JS uses an event loop: call stack &gt; task queue (macrotasks) &gt;
+              microtask queue (Promises). Microtasks run before macrotasks after each tick.</div>
+          </div>
+
+          <div style="margin-top:10px">
+            <div class="q">Promises & async/await</div>
+            <div class="def">Promise represents a future value. async/await is syntactic sugar over Promises to write
+              asynchronous code in a synchronous-looking style.</div>
+            <div class="example-title">Example</div>
+            <pre><code>// Promise
+fetch('/api/data').then(r =&gt; r.json()).then(data =&gt; console.log(data));
+
+// async/await
+async function load(){
+const r = await fetch('/api/data');
+const data = await r.json();
+console.log(data);
+} 
+</code></pre>
+          </div>
+
+          <div style="margin-top:10px">
+            <div class="q">map vs forEach vs filter vs reduce (array helpers)</div>
+            <div class="def">map — transforms and returns a new array. forEach — iterates (no return). filter — returns
+              elements that match condition. reduce — accumulates to a single value.</div>
+            <div class="example-title">Example</div>
+            <pre><code>const nums = [1,2,3];
+nums.map(n =&gt; n*2); // [2,4,6]
+nums.filter(n =&gt; n%2===1); // [1,3]
+nums.reduce((acc,n) =&gt; acc+n,0); // 6
+</code></pre>
+          </div>
+
+          <div style="margin-top:10px">
+            <div class="q">Event bubbling & delegation</div>
+            <div class="def">Bubbling: events propagate from target up to ancestors. Delegation: attach one listener on
+              a parent and inspect event.target to handle many children efficiently.</div>
+            <div class="example-title">Example (delegation)</div>
+            <pre><code>document.querySelector('#list').addEventListener('click', e =&gt; {
+const li = e.target.closest('li');
+if(li) console.log('Clicked', li.dataset.id);
+});
+</code></pre>
+          </div>
+
+        </section>
+
+        <!-- REACT SECTION -->
+        <section id="react" class="card">
+          <h2>React — Fundamentals + Example</h2>
+
+          <div>
+            <div class="q">What is React?</div>
+            <div class="def">React is a JavaScript library for building user interfaces using components. It uses a
+              Virtual DOM and encourages unidirectional data flow and component composition.</div>
+          </div>
+
+          <div style="margin-top:10px">
+            <div class="q">JSX</div>
+            <div class="def">JSX is a syntax extension that looks like HTML inside JavaScript. Under the hood JSX is
+              transformed to React.createElement calls.</div>
+          </div>
+
+          <div style="margin-top:10px">
+            <div class="q">Virtual DOM</div>
+            <div class="def">A lightweight copy of the DOM used by React to compute minimal updates (diffing) and apply
+              them efficiently to the real DOM.</div>
+          </div>
+
+          <div style="margin-top:10px">
+            <div class="q">useState & useEffect</div>
+            <div class="def">useState — hook to add state to functional components. useEffect — hook to run side-effects
+              (data fetching, subscriptions). Effects run after render and can return cleanup functions.</div>
+            <div class="example-title">Small React example (CDN — runnable in browser)</div>
+            <pre><code>// Paste the below inside an HTML page with React & ReactDOM scripts
+function Counter(){
+const [n, setN] = React.useState(0);
+React.useEffect(()=>{
+document.title = `Count: ${n}`;
+}, [n]);
+return React.createElement('div', null,
+React.createElement('h2', null, 'Counter: ' + n),
+React.createElement('button', {onClick:()=>setN(n+1)}, 'Increment')
+);
+}
+ReactDOM.createRoot(document.getElementById('app')).render(React.createElement(Counter));
+</code></pre>
+          </div>
+
+          <div style="margin-top:10px">
+            <div class="q">Controlled vs Uncontrolled components</div>
+            <div class="def">Controlled: React state drives form inputs (value + onChange). Uncontrolled: use refs to
+              read values from DOM.</div>
+          </div>
+
+          <div style="margin-top:10px">
+            <div class="q">Context API vs Prop Drilling</div>
+            <div class="def">Context API provides a way to pass data through the component tree without passing props at
+              every level; it helps avoid deep prop drilling for global-like data.</div>
+          </div>
+
+          <div style="margin-top:10px">
+            <div class="q">Redux (short)</div>
+            <div class="def">Redux is a predictable state container using a single store and pure reducers to manage app
+              state. Useful for large apps; can be overkill for small ones.</div>
+          </div>
+
+        </section>
+
+        <!-- GENERAL WEB -->
+        <section id="web" class="card">
+          <h2>General Web Concepts</h2>
+
+          <div>
+            <div class="q">HTTP vs HTTPS</div>
+            <div class="def">HTTPS is HTTP over TLS/SSL — encrypts traffic and prevents man-in-the-middle attacks.
+              Always use HTTPS in production.</div>
+          </div>
+
+          <div style="margin-top:10px">
+            <div class="q">HTTP methods</div>
+            <div class="def">GET: retrieve data. POST: send data/create. PUT/PATCH: update. DELETE: remove. Use
+              appropriate methods for RESTful APIs.</div>
+          </div>
+
+          <div style="margin-top:10px">
+            <div class="q">What is REST?</div>
+            <div class="def">REST is an architectural style for APIs using HTTP verbs, stateless requests, and
+              resource-based URIs (e.g., /users/123).</div>
+          </div>
+
+          <div style="margin-top:10px">
+            <div class="q">CORS</div>
+            <div class="def">Cross-Origin Resource Sharing — browser security that restricts requests between origins.
+              Server must send appropriate Access-Control-Allow-* headers to permit cross-origin requests.</div>
+          </div>
+
+          <div style="margin-top:10px">
+            <div class="q">Cookies, tokens, JWT</div>
+            <div class="def">Cookies: stored by browser and sent with HTTP requests. Tokens (e.g., Bearer tokens) are
+              often stored in memory/localStorage and used in Authorization headers. JWT (JSON Web Token) is a compact
+              token format for transmitting claims; secure storage and handling is critical.</div>
+          </div>
+
+          <div style="margin-top:10px">
+            <div class="q">Client-side vs Server-side rendering</div>
+            <div class="def">CSR: app renders in browser (React SPA). SSR: server renders HTML (faster first paint, SEO
+              benefits). Many apps use hybrid approaches (SSR + hydration).</div>
+          </div>
+
+        </section>
+
+        <!-- CHEATSHEET -->
+        <section id="cheatsheet" class="card">
+          <h2>Top 30 Must-Prepare Shortlist (Fresher / Internship)</h2>
+          <ol>
+            <li>What is HTML?</li>
+            <li>What is DOCTYPE?</li>
+            <li>Block vs Inline elements</li>
+            <li>Semantic elements</li>
+            <li>localStorage vs sessionStorage vs cookies</li>
+            <li>What is CSS?</li>
+            <li>Flexbox vs Grid</li>
+            <li>CSS specificity</li>
+            <li>Responsive design & media queries</li>
+            <li>var vs let vs const</li>
+            <li>Hoisting</li>
+            <li>== vs ===</li>
+            <li>Closures</li>
+            <li>Event loop basics</li>
+            <li>Promises & async/await</li>
+            <li>map/filter/reduce</li>
+            <li>Event bubbling & delegation</li>
+            <li>What is React?</li>
+            <li>JSX</li>
+            <li>useState & useEffect</li>
+            <li>Controlled vs uncontrolled inputs</li>
+            <li>Context API vs props</li>
+            <li>What is REST / HTTP methods</li>
+            <li>What is CORS?</li>
+            <li>What is HTTPS?</li>
+            <li>How to fetch data in JS/React</li>
+            <li>How to debug (console, DevTools)</li>
+            <li>Difference between client & server rendering</li>
+            <li>How to make a responsive navbar</li>
+            <li>How to optimise images and assets for web</li>
+          </ol>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer>
+    If you want this file as a downloadable HTML or a printable PDF, tell me — I can prepare a ready-to-download file.
+  </footer>
+  <button id="scrollTopBtn">↑</button>
+  <script src="script.js"></script>
+</body>
+
+</html>
